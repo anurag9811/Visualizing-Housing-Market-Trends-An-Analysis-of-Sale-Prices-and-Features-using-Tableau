@@ -143,7 +143,7 @@ Flask/
 
 Watch a complete demonstration of the Housing Market Trends dashboard:
 
-**📹 Demo Video**: [https://drive.google.com/file/d/1eotj3re6pgjJ6ZbdTWPHaZd_4mKpoS9P/view?usp=sharing](https://drive.google.com/file/d/1eotj3re6pgjJ6ZbdTWPHaZd_4mKpoS9P/view?usp=sharing)
+**📹 Demo Video**: [https://drive.google.com/file/d/1lHwoOJOIMzm8XGPtY1TJun1UqBI6XELi/view?usp=sharing](https://drive.google.com/file/d/1lHwoOJOIMzm8XGPtY1TJun1UqBI6XELi/view?usp=sharing)
 
 The demo showcases:
 - Dashboard interface and navigation
