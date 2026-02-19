@@ -1,0 +1,359 @@
+/* HeroBiz-inspired main styles (simplified for this project) */
+
+:root{
+    --primary:#ff6b21;
+    --dark:#0b1220;
+    --muted:#6c757d;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+*{box-sizing:border-box}
+body{font-family:'Source Sans 3',sans-serif;color:#222;margin:0;background:#fff}
+
+/* Full-page background for homepage */
+.home-bg{
+    background: linear-gradient(0deg, rgba(11,18,32,0.55), rgba(11,18,32,0.55)),
+                            url('../img/HouseGarden.jpg') center/cover no-repeat fixed;
+    min-height: 100vh;
+}
+
+/* Header / Navbar */
+.navbar{background:transparent}
+.navbar .navbar-brand{font-weight:700;color:var(--dark)}
+.navbar .nav-link{color:rgba(0,0,0,0.7)}
+.navbar .nav-link.active{color:var(--primary);font-weight:600}
+
+/* Make the navmenu horizontal */
+.navmenu{list-style:none;display:flex;gap:1rem;align-items:center;margin:0;padding:0}
+.navmenu li{margin:0}
+.navmenu a{color:rgba(0,0,0,0.75);text-decoration:none;padding:0.5rem 0;display:inline-block;text-transform:uppercase;font-size:0.95rem;letter-spacing:0.02em}
+.navmenu a.active{color:var(--primary);font-weight:600}
+.navmenu a:hover{color:var(--primary)}
+
+/* Header layout: keep logo left, center nav */
+#header .container{display:flex;align-items:center;gap:1rem}
+#header .logo{font-weight:800;color:#fff;text-decoration:none;font-size:1.25rem;text-shadow:0 3px 10px rgba(0,0,0,0.6);padding-right:0.5rem}
+#navbar{flex:1;display:flex;justify-content:flex-end}
+#header .logo{margin-right:auto}
+
+/* Header base styling */
+#header{transition:background-color 280ms ease, box-shadow 280ms ease, padding 280ms ease}
+#header.fixed-top{background:transparent;padding:18px 0}
+#header .navbar{align-items:center}
+
+/* Scrolled state: make nav more visible while scrolling */
+body.scrolled #header.fixed-top{
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 6px 20px rgba(11,18,32,0.12);
+    padding:10px 0;
+}
+body.scrolled .navmenu a{color:var(--dark)}
+body.scrolled .navmenu a.active{color:var(--primary)}
+body.scrolled #header .logo{color:var(--dark);text-shadow:none}
+
+/* Ensure header sits above embeds/content */
+#header{z-index:1060}
+
+/* Hero */
+.hero{min-height:70vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(11,18,32,0.55),rgba(11,18,32,0.55)), url('../img/HouseGarden.jpg') center/cover no-repeat;color:#fff;padding:6rem 1rem}
+.hero .hero-inner{max-width:1000px}
+.hero h1{font-size:clamp(1.6rem,3.5vw,3rem);line-height:1.05;margin:0 0 1rem;font-weight:700}
+.hero p{margin:0 0 1.5rem;color:rgba(255,255,255,0.9)}
+.btn.cta{background:var(--primary);border:none;color:#fff;padding:0.8rem 1.25rem;border-radius:8px}
+
+/* Sections */
+section{padding:3rem 0}
+
+/* About card */
+.about-card{background:#fff;border-radius:8px}
+.about-title{font-weight:600;margin-bottom:1rem}
+.about-bullets{list-style:none;padding:0;margin:0;color:var(--muted)}
+.about-bullets li{padding:0.5rem 0;border-bottom:1px solid #f1f1f1}
+
+/* Make the About section stand out with a bordered card */
+#about .container{
+    background: rgba(255,255,255,0.96);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid rgba(11,18,32,0.08);
+    box-shadow: 0 10px 30px rgba(11,18,32,0.35);
+}
+
+@media(max-width:767px){
+    #about .container{padding:1rem;margin:0.5rem}
+}
+
+/* Tableau embeds */
+.embed-wrapper{max-width:1200px;margin:0 auto;padding:0 1rem}
+.tableauPlaceholder{width:100%;height:auto;max-width:100%}
+.tableauPlaceholder object.tableauViz{display:block;width:100%;height:auto}
+
+/* Provide sensible default heights for small viewports using aspect-ratio fallback */
+.tableauPlaceholder[data-aspect="dashboard"] object.tableauViz{aspect-ratio:1000/827}
+.tableauPlaceholder[data-aspect="story"] object.tableauViz{aspect-ratio:1016/991}
+
+/* Footer / contact */
+.container.text-center p{margin:0.25rem 0}
+
+/* Responsive */
+@media(min-width:992px){
+    .hero{min-height:80vh}
+}
+
+@media(max-width:576px){
+    .hero{padding:4rem 1rem}
+    .hero h1{font-size:1.6rem}
+    .about-bullets li{font-size:0.95rem}
+}
+
+/* Minor utility */
+.text-center{text-align:center}
+
+/* Mobile nav toggle behaviour (HeroBiz-like) */
+.mobile-nav-toggle{font-size:1.4rem;cursor:pointer;display:none}
+@media(max-width:992px){
+    .mobile-nav-toggle{display:inline-block}
+    .navmenu{display:none;background:#fff;padding:1rem;border-top:1px solid #eee}
+    body.mobile-nav-active .navmenu{display:block;position:fixed;inset:70px 0 auto 0;z-index:9999}
+    body.mobile-nav-active .navmenu li{margin:0 0.5rem;padding:0.5rem 0}
+}
+
+@media(max-width:576px){
+    #header .logo{font-size:1rem}
+}
+
+/* Dashboard & Story section title visibility */
+#dashboard .section-title h2,
+#story .section-title h2{
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+    margin-bottom: 0.5rem;
+}
+
+/* If section has background white, use primary color instead */
+.section-bg #dashboard .section-title h2,
+.section-bg #story .section-title h2{
+    color: var(--primary);
+    text-shadow: none;
+}
+html, body { height: 100%; }
+body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: #f4f6f8;
+    color: #2b3b41;
+    margin: 0;
+    padding: 0;
+}
+
+/* Full-page background image for homepage (shows behind the white frame) */
+body.home-bg {
+    background-image: linear-gradient(rgba(20,30,36,0.45), rgba(20,30,36,0.45)), url("../img/HouseGarden.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+.hero {
+    background: transparent;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 12px;
+}
+
+.hero h1 {
+    font-size: clamp(22px, 4.6vw, 48px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.hero p { font-size: clamp(14px, 1.8vw, 18px); opacity: 0.95; }
+
+.site-frame {
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* Keep inner content centered using .container children rather than a framed card */
+.site-frame > .container, .site-frame > .container-fluid { padding-left: 0; padding-right: 0; }
+
+.site-frame .navbar {
+    background: #243136;
+    box-shadow: none;
+}
+.site-frame .navbar-brand {
+    background: #fff;
+    color: #243136 !important;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+    font-size: 22px;
+}
+
+.site-frame .navbar { padding: 10px 18px; }
+
+.section-inner { padding: 40px 20px; }
+
+.about-card { max-width: 1000px; margin: 24px auto; }
+
+/* fade-in for sections */
+section { opacity: 0; transform: translateY(6px); transition: all 450ms ease; }
+section.in-view { opacity: 1; transform: translateY(0); }
+
+.tableau-container {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.cta {
+    background: #ff6a2b;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+/* Main navbar active link underline */
+.navbar .nav-link {
+    position: relative;
+    color: rgba(255,255,255,0.9);
+}
+.navbar .nav-link { text-transform: uppercase; font-size: 13px; padding: 6px 8px; }
+.navbar .nav-link.active {
+    color: #fff;
+}
+.navbar .nav-link.active::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    width: 36px;
+    background: #ff6a2b;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+
+.embed-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tableauPlaceholder {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-radius: 6px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.tableauPlaceholder .tableauViz { display:block; width:100%; height:100%; }
+
+@media (max-width: 768px) {
+    .hero { height: 60vh; }
+    .hero h1 { font-size: 26px; }
+    .tableauPlaceholder { padding: 6px; }
+}
+
+/* About card styles to mimic provided image */
+.about-card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 20px;
+}
+.about-header h3 {
+    color: #fff;
+    margin: 0;
+}
+.about-header {
+    background: #243136;
+    padding: 10px 16px;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+}
+.about-header nav a {
+    color: #cfd6da;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 14px;
+    position: relative;
+}
+.about-header nav a.active, .about-header nav a:hover {
+    color: #fff;
+}
+.about-header nav a.active::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    width: 36px;
+    background: #ff6a2b;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+.about-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+}
+.about-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.about-bullets li {
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 10px;
+    color: #333;
+}
+.about-bullets li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #ff6a2b;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    .about-header { flex-direction: column; gap: 8px; }
+    .about-header nav { width: 100%; text-align: right; }
+}
+
+/* Responsive About layout and small-screen tweaks */
+@media (max-width: 992px) {
+    .about-card .col-lg-4 { order: 2; }
+    .about-card .col-lg-8 { order: 1; }
+    .about-title { font-size: 18px; }
+}
+
+@media (max-width: 576px) {
+    .hero { padding: 36px 10px; }
+    .cta { padding: 10px 20px; }
+    .about-card { padding: 14px; }
+    .about-header { padding: 8px 10px; }
+}
